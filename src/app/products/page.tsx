@@ -4,7 +4,7 @@ const ProductsPage = async({searchParams}:{searchParams:Promise<{category:string
 
     const category = (await searchParams).category
   return (
-    <ProductList category={category}/>
+    <ProductList category={category} params="products"/>
   )
 }
 

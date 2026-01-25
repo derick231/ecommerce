@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import SearchBar from "./SearchBar";
-import { BellIcon, HouseIcon, ShoppingCartIcon } from "@phosphor-icons/react";
+import { BellIcon, HouseIcon} from "@phosphor-icons/react";
+import ShoppingCart from "./ShoppingCart";
 
 const Navbar = () => {
   return (
@@ -30,7 +31,8 @@ const Navbar = () => {
           <HouseIcon size={20} />
         </Link>
         <BellIcon size={20} />
-        <ShoppingCartIcon size={20} />
+        <ShoppingCart/>
+        
         <Link href="/login">
             Sign in
         </Link>
