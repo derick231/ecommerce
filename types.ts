@@ -50,6 +50,8 @@ export type PaymentFormInputs = z.infer<typeof paymentFormSchema>
 
 export type CartStoreStateType = {
   cart: CartItemType
+  hasHydrated: boolean
+  setHasHydrated: (value: boolean) => void;
 }
 
 export type CartStoreActionType = {

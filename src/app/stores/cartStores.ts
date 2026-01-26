@@ -1,11 +1,16 @@
+"use client";
+
 import { create } from "zustand";
-import { CartStoreActionType, CartStoreStateType } from "../../../types";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { CartStoreActionType, CartStoreStateType } from "../../../types";
 
 const useCartStore = create<CartStoreStateType & CartStoreActionType>()(
   persist(
     (set) => ({
       cart: [],
+      hasHydrated: false,
+      setHasHydrated: (value) => set({ hasHydrated: value }),
+
       addToCart: (product) =>
         set((state) => {
           const existingIndex = state.cart.findIndex(
@@ -28,6 +33,7 @@ const useCartStore = create<CartStoreStateType & CartStoreActionType>()(
             ],
           };
         }),
+
       removeFromCart: (product) =>
         set((state) => ({
           cart: state.cart.filter(
@@ -35,16 +41,26 @@ const useCartStore = create<CartStoreStateType & CartStoreActionType>()(
               !(
                 p.id === product.id &&
                 p.selectedColor === product.selectedColor &&
-                p.selectedSize === product.selectedSize 
-              )
+                p.selectedSize === product.selectedSize
+              ),
           ),
         })),
+
       clearCart: () => set({ cart: [] }),
     }),
     {
       name: "cart",
       storage: createJSONStorage(() => localStorage),
+      partialize: (state) => ({
+        cart: state.cart,
+      }),
+      onRehydrateStorage: () => (state, error) => {
+        if (!error && state) {
+          state.setHasHydrated(true);
+        }
+      },
     },
   ),
 );
+
 export default useCartStore;
