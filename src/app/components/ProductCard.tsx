@@ -5,6 +5,8 @@ import { ProductType } from "../../../types";
 import Image from "next/image";
 import { ShoppingCartIcon } from "@phosphor-icons/react";
 import { useState } from "react";
+import useCartStore from "../stores/cartStores";
+import { toast } from "react-toastify";
 
 const ProductCard = ({ product }: { product: ProductType }) => {
   const [productTypes, setProductTypes] = useState({
@@ -24,6 +26,18 @@ const ProductCard = ({ product }: { product: ProductType }) => {
       [type]: value,
     }));
   };
+
+  const {addToCart} = useCartStore()
+
+  const handleAddToCart = () =>{
+    addToCart({
+      ...product,
+      quantity:1,
+      selectedSize:productTypes.size,
+      selectedColor:productTypes.color
+    })
+    toast.success("Product added to cart")
+  }
 
   return (
     <div className="shadow-lg rounded-lg overflow-hidden">
@@ -88,7 +102,7 @@ const ProductCard = ({ product }: { product: ProductType }) => {
         {/* price and add to cart */}
         <div className="flex justify-between items-center">
           <div className="font-medium">${product.price.toFixed(2)}</div>
-          <button className="flex gap-2 items-center px-2 py-1 ring-1 ring-gray-200 rounded-md shadow-lg text-sm cursor-pointer hover:bg-black hover:text-white transition-all duration-300">
+          <button onClick={handleAddToCart} className="flex gap-2 items-center px-2 py-1 ring-1 ring-gray-200 rounded-md shadow-lg text-sm cursor-pointer hover:bg-black hover:text-white transition-all duration-300">
             <ShoppingCartIcon size={18} />
             <span>Add to cart</span>
           </button>

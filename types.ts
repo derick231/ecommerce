@@ -47,3 +47,13 @@ export const paymentFormSchema = z.object({
 });
 
 export type PaymentFormInputs = z.infer<typeof paymentFormSchema>
+
+export type CartStoreStateType = {
+  cart: CartItemType
+}
+
+export type CartStoreActionType = {
+  addToCart: (product:CartType)=>void
+  removeFromCart: (product:CartType)=>void
+  clearCart: ()=>void
+}
